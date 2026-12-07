@@ -1,0 +1,35 @@
+{
+    "name": "VerveHire",
+    "short_name": "VerveHire",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0D1111",
+    "theme_color": "#004541",
+    "description": "VerveHire — Verified Jobs & Direct HR Hiring",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
