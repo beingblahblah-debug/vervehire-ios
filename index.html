@@ -1,19 +1,6 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="/vervehire-ios/">
 
   <meta charset="UTF-8">
@@ -28,6 +15,11 @@
   <meta name="apple-mobile-web-app-title" content="VerveHire">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
+  <!-- Preload exact VerveHire fonts for zero-flash matching with mobile app -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
@@ -35,23 +27,99 @@
   <link rel="manifest" href="manifest.json">
   <style>
     html, body {
-      overscroll-behavior-y: contain;
-      -webkit-tap-highlight-color: transparent;
-      background-color: #F8FAF8;
+      height: 100%;
+      width: 100%;
       margin: 0;
       padding: 0;
+      overflow: hidden;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      background-color: #F8FAF8;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    #vh-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #F8FAF8 0%, #E7F0EE 100%);
+      transition: opacity 0.28s ease;
+    }
+
+    #vh-splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .vh-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #004541, #115E59);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FDC425;
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 12px 28px rgba(0, 69, 65, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .vh-title {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #004541;
+      letter-spacing: -0.3px;
+      margin: 0 0 6px 0;
+    }
+
+    .vh-sub {
+      font-size: 13px;
+      color: #3F4947;
+      margin: 0 0 22px 0;
+    }
+
+    .vh-spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(0, 69, 65, 0.16);
+      border-top-color: #004541;
+      border-radius: 50%;
+      animation: vh-spin 0.8s linear infinite;
+    }
+
+    @keyframes vh-spin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="vh-splash" aria-label="Loading VerveHire">
+    <div class="vh-logo">V</div>
+    <h1 class="vh-title">VerveHire</h1>
+    <p class="vh-sub">Loading verified jobs &amp; direct HR hiring…</p>
+    <div class="vh-spinner"></div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('vh-splash');
+      if (splash) {
+        splash.classList.add('hide');
+        setTimeout(function () { splash.remove(); }, 320);
+      }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
